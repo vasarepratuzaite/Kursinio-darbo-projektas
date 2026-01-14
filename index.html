@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pabėgimo Žaidimas – Bunkeris</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ================= START SCREEN ================= -->
+  <div id="startScreen" class="screen">
+    <img src="start_bg.png" class="bg" alt="Pradžios fonas">
+    <img src="start_button.png" id="startBtn" class="start-button" alt="Pradėti žaidimą">
+  
+    <button id="rulesBtn" class="rules-btn" type="button">
+      📜 Žaidimo taisyklės
+    </button>
+  </div>
+  
+  <!-- ================= MAP SCREEN ================= -->
+  <div id="mapScreen" class="screen hidden">
+    <div class="map-wrap">
+      <div class="map-stage">
+        <img src="bunker_map_new.png" class="map-img" alt="Bunker map">
+
+        <div class="map-hotspots">
+        
+          <div class="hotspot locked" id="level16" data-level="16" title="Level 16" tabindex="0"></div>
+
+          <div class="hotspot locked" id="level15" data-level="15" title="Level 15" tabindex="0"></div>
+          <div class="hotspot locked" id="level14" data-level="14" title="Level 14" tabindex="0"></div>
+          <div class="hotspot locked" id="level13" data-level="13" title="Level 13" tabindex="0"></div>
+
+          <div class="hotspot locked" id="level12" data-level="12" title="Level 12" tabindex="0"></div>
+          <div class="hotspot locked" id="level11" data-level="11" title="Level 11" tabindex="0"></div>
+          <div class="hotspot locked" id="level10" data-level="10" title="Level 10" tabindex="0"></div>
+          <div class="hotspot locked" id="level9"  data-level="9"  title="Level 9"  tabindex="0"></div>
+
+          <div class="hotspot locked" id="level8" data-level="8" title="Level 8" tabindex="0"></div>
+          <div class="hotspot locked" id="level7" data-level="7" title="Level 7" tabindex="0"></div>
+          <div class="hotspot locked" id="level6" data-level="6" title="Level 6" tabindex="0"></div>
+          <div class="hotspot locked" id="level5" data-level="5" title="Level 5" tabindex="0"></div>
+
+          <div class="hotspot locked" id="level4" data-level="4" title="Level 4" tabindex="0"></div>
+          <div class="hotspot locked" id="level3" data-level="3" title="Level 3" tabindex="0"></div>
+          <div class="hotspot locked" id="level2" data-level="2" title="Level 2" tabindex="0"></div>
+
+          <div class="hotspot" id="level1" data-level="1" title="Level 1" tabindex="0"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-hud" id="codeHud" aria-label="Galutinis kodas">
+      <div class="code-hud-title">KODAS</div>
+      <div class="code-hud-slots">
+        <div class="code-slot" id="hud1">–</div>
+        <div class="code-slot" id="hud2">–</div>
+        <div class="code-slot" id="hud3">–</div>
+        <div class="code-slot" id="hud4">–</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODE POPUP ================= -->
+  <div id="modePopup" class="popup hidden">
+    <div class="popup-box popup-wide">
+      <h2>Pasirink lentą</h2>
+      <p class="muted">Gali žaisti paprastą (3×3) arba didelę (Ultimate 9×9 = 81 pozicija).</p>
+
+      <div class="mode-buttons">
+        <button type="button" class="mode-btn" id="choose9">3×3 (9 langeliai)</button>
+        <button type="button" class="mode-btn" id="choose81">Ultimate (81 pozicija)</button>
+      </div>
+
+      <button type="button" class="small-btn" id="closeModePopup">Atšaukti</button>
+    </div>
+  </div>
+  <!--new-->
+  <div id="rulesPopup" class="popup hidden">
+    <div class="popup-box popup-wide">
+      <h2>🎮 Žaidimo taisyklės</h2>
+  
+      <ul class="rules-list">
+        <li>
+          🧠 Žaidėjas žaidžia kryžiukų–nuliukų žaidimą.
+          Atsakius į pateiktą klausimą teisingai, žaidėjui
+          suteikiama galimybė padėti simbolį X bet kurioje
+          laisvoje lentos vietoje.
+        </li>
+      
+        <li>
+          ❌ Atsakius į klausimą neteisingai, ėjimas perduodamas
+          kompiuteriui, kuris automatiškai padeda simbolį O
+          atsitiktinėje arba strategiškai parinktoje vietoje.
+        </li>
+      
+        <li>
+          🏆 Lygis laikomas laimėtu, kai žaidėjas suformuoja
+          tris X simbolius vienoje linijoje – horizontaliai,
+          vertikaliai arba įstrižai.
+        </li>
+      
+        <li>
+            🔐 Kiekvienas sėkmingai įveiktas kambarys suteikia
+            vieną skaitmeninį kodo fragmentą.
+            Iš viso surenkami 16 skaitmenų, tačiau jie nėra
+            naudojami tiesiogiai.
+          </li>
+          
+          <li>
+            🔢 Surinkti skaitmenys yra
+            grupuojami po keturis:
+            1–4 lygiai sudaro pirmąją grupę,
+            5–8 – antrąją,
+            9–12 – trečiąją,
+            13–16 – ketvirtąją.
+          </li>
+          
+          <li>
+            🧮 Kiekvienos grupės skaitmenų suma
+            paverčiama į vieną galutinio kodo skaitmenį:
+            jei suma yra vienaženklė – ji naudojama tiesiogiai,
+            jei dviženklė – imamas antrasis skaitmuo.
+          </li>
+          
+          <li>
+            🚪 Taip sudaromas
+            keturių skaitmenų galutinis išėjimo kodas,
+            kurį teisingai įvedus atrakinamas pabėgimo kambarys.
+          </li>
+      </ul>
+      
+  
+      <button id="closeRulesPopup" class="primary-btn">Supratau</button>
+    </div>
+  </div>
+  
+
+  <!-- ================= GAME SCREEN ================= -->
+  <div id="gameScreen" class="screen hidden">
+    <div class="game-wrap">
+
+      <div class="game-topbar">
+        <h1 class="level-title">Level <span id="currentLevel">1</span></h1>
+        <button type="button" id="backToMap" class="small-btn">← Grįžti į žemėlapį</button>
+      </div>
+
+      <div class="game-layout">
+        <section class="board-panel" aria-label="Žaidimo lenta">
+          <div class="board-shell">
+            <div id="boardRoot"></div>
+          </div>
+        </section>
+
+        <aside class="qa-panel" aria-label="Klausimai">
+          <div class="qa-box">
+            <p class="qa-hint">
+              Atsakyk klausimą: <strong>teisingai → X</strong>, <strong>neteisingai → O</strong>.
+            </p>
+
+            <h2 id="question" class="qa-question"></h2>
+            <div id="answers" class="answers"></div>
+
+            <p id="message" class="qa-message"></p>
+            <button type="button" id="newGame" class="primary-btn hidden">Bandyk iš naujo</button>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= CODE POPUP ================= -->
+  <div id="codePopup" class="popup hidden">
+    <div class="popup-box">
+      <h2>Gautas kambario kodas</h2>
+      <div id="codeValue" class="popup-code"></div>
+      <button type="button" id="closePopup" class="primary-btn">Tęsti</button>
+    </div>
+  </div>
+
+  <!-- ================= FINAL SCREEN ================= -->
+  <div id="finalScreen" class="screen hidden">
+    <div class="lock-wrap">
+      <div class="lock" role="group" aria-label="Spyna">
+        <div class="lock-shackle" aria-hidden="true"></div>
+
+        <div class="lock-body">
+          <div class="lock-title">Įveskite galutinį 4 skaitmenų kodą</div>
+
+          <div class="lock-slots">
+            <input maxlength="1" id="c1" inputmode="numeric" autocomplete="one-time-code" aria-label="Kodo skaitmuo 1">
+            <input maxlength="1" id="c2" inputmode="numeric" autocomplete="one-time-code" aria-label="Kodo skaitmuo 2">
+            <input maxlength="1" id="c3" inputmode="numeric" autocomplete="one-time-code" aria-label="Kodo skaitmuo 3">
+            <input maxlength="1" id="c4" inputmode="numeric" autocomplete="one-time-code" aria-label="Kodo skaitmuo 4">
+          </div>
+
+          <button type="button" id="unlockDoor" class="lock-btn">Atrakinti</button>
+          <p id="finalMsg" class="lock-msg"></p>
+          <div id="wrongCodeActions" class="hidden">
+            <button type="button" id="tryAgainBtn" class="primary-btn">Spėlioti toliau</button>
+            <button type="button" id="backToMapFromFinal" class="small-btn">← Grįžti į žemėlapį</button>
+          </div>
+          <div id="winnerPanel" class="winner-panel hidden" aria-live="polite">
+            <div class="winner-title"> Sveikinimai! Jūs laimėjai!</div>
+            <div class="winner-text"> Durys atrakintos. Gali grįžti į žaidimo pradžią.</div>
+
+            <button type="button" id="backToStartFromFinal" class="primary-btn">
+              Grįžti į žaidimo pradžią
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fadeLayer"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

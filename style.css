@@ -1,0 +1,656 @@
+/* =================== GLOBAL =================== */
+
+* { box-sizing: border-box; }
+
+body{
+  margin: 0;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: #000;
+}
+
+.screen{
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden{ display: none !important; }
+
+/* =================== START =================== */
+.bg{
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.start-button{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 320px;
+  transform: translate(-50%,-50%);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.start-button:hover{
+  transform: translate(-50%,-50%) scale(1.04);
+}
+
+/* =================== MAP =================== */
+#mapScreen{ background:#2b1a0f; }
+
+.map-wrap{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+}
+
+.map-stage{
+  position:relative;     
+  display:inline-block;  
+}
+
+.map-img{
+  display:block;
+  max-width:100vw;
+  max-height:100vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+
+.map-hotspots{
+  position:absolute;
+  inset:0;
+  z-index:10;
+}
+
+.map-hotspots .hotspot{
+  position:absolute;
+  z-index:11;
+  cursor:pointer;
+
+  border:2px solid rgba(255,255,255,0);
+  border-radius:10px;
+  background:rgba(255,255,255,0);
+  transition:.15s ease;
+}
+
+.map-hotspots .hotspot:hover,
+.map-hotspots .hotspot:focus-visible{
+  border-color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.06);
+}
+
+.map-hotspots .locked{
+  pointer-events:none;
+  opacity:.25;
+}
+
+
+.map-wrap .locked:hover{
+  border-color: transparent;
+  background: transparent;
+}
+
+/* =================== HOTSPOT POZICIJOS (16) =================== */
+
+#level16 { left:  10%; top:  6%; width: 20%; height: 18%; }
+#level15 { left: 30%; top:  6%; width: 20%; height: 18%; }
+#level14 { left: 54%; top:  6%; width: 20%; height: 18%; }
+#level13 { left: 73%; top:  8%; width: 16%; height: 18%; }
+
+#level12 { left:  78%; top: 33%; width: 20%; height: 18%; }
+#level11 { left: 60%; top: 33%; width: 20%; height: 18%; }
+#level10 { left: 40%; top: 33%; width: 20%; height: 18%; }
+#level9  { left: 25%; top: 33%; width: 16%; height: 18%; }
+
+#level8  {  left:  4%; top: 33%; width: 20%; height: 18%; }
+#level7 {  left:  4%; top: 55%; width: 20%; height: 18%;  }
+#level6 { left:  8%; top: 72%; width: 20%; height: 18%; }
+#level5 { left:  18%; top: 55%; width: 20%; height: 18%; }
+
+#level4 { left:  35%; top: 55%; width: 20%; height: 18%; }
+#level3 { left: 65%; top: 60%; width: 20%; height: 18%; }
+#level2 { left: 54%; top: 72%; width: 20%; height: 18%; }
+#level1 { left: 78%; top: 72%; width: 16%; height: 18%; }
+
+/* =================== POPUPS =================== */
+.popup{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.popup-box{
+  background: #2e1d12;
+  padding: 22px;
+  width: 320px;
+  border-radius: 12px;
+  text-align: center;
+  color: #f7d9ad;
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.popup-wide{ width: 420px; max-width: 92vw; }
+
+.popup-code{
+  font-size: 54px;
+  margin: 18px 0;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.muted{ opacity: 0.85; margin: 6px 0 14px; }
+
+.mode-buttons{
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+/* =================== BUTTONS =================== */
+.mode-btn, .small-btn, .primary-btn, .btn{
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.2);
+  color: #f9d7a1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.mode-btn:hover, .small-btn:hover, .primary-btn:hover, .btn:hover{
+  background: rgba(255,255,255,0.08);
+}
+
+.small-btn{
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.primary-btn{
+  text-align: center;
+  background: rgba(249,215,161,0.12);
+  border-color: rgba(249,215,161,0.30);
+}
+
+.primary-btn.hidden{ display: none !important; }
+
+/* =================== GAME SCREEN =================== */
+.game-wrap{
+  background: rgba(20, 10, 5, 0.88);
+  padding: 18px;
+  width: 92vw;
+  height: 92vh;
+  margin: 4vh auto;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #f9d7a1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.game-topbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.level-title{
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+}
+
+/* LAYOUT: lenta + klausimai */
+.game-layout{
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* =================== LENTA =================== */
+.board-panel{
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+
+.board-shell{
+  width: min(70vh, 62vw);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+#boardRoot{
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ====== ULTIMATE (81) ====== */
+#boardRoot .big-board{
+  width: 100%;
+  height: 100%;
+  max-width: 820px;
+  max-height: 820px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+}
+
+#boardRoot .mini{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  padding: 10px;
+  border-radius: 14px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+
+  background: rgba(0,0,0,0.18);
+  border: 2px solid rgba(255,255,255,0.14);
+}
+
+#boardRoot .mini .cell{
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.12);
+
+  font-weight: 900;
+  font-size: clamp(14px, 2.2vh, 34px);
+  user-select: none;
+  cursor: pointer;
+
+  transition: transform 0.08s ease, background-color 0.15s ease;
+
+}
+
+#boardRoot .mini .cell:hover{
+  background: rgba(255,255,255,0.08);
+  transform: scale(1.02);
+}
+
+#boardRoot .mini .overlay{
+  position: absolute;
+  inset: 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: clamp(26px, 6vh, 60px);
+  pointer-events: none;
+}
+
+#boardRoot .cell.x{ color: #6ea8fe; }
+#boardRoot .cell.o{ color: #ff7b7b; }
+#boardRoot .cell.disabled{ pointer-events: none; opacity: .55; }
+
+#boardRoot .mini.won-x .overlay{ color:#6ea8fe; background: rgba(110,168,254,0.10); }
+#boardRoot .mini.won-o .overlay{ color:#ff7b7b; background: rgba(255,123,123,0.10); }
+#boardRoot .mini.draw  .overlay{ color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); font-size: 26px; }
+
+/* ====== PAPRASTA 3×3 ====== */
+#boardRoot .simple-board{
+  width: min(520px, 100%);
+  height: min(520px, 100%);
+  aspect-ratio: 1 / 1;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(0,0,0,0.18);
+  border: 2px solid rgba(255,255,255,0.14);
+}
+
+#boardRoot .simple-board .simple-cell{
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.12);
+
+  font-weight: 900;
+  font-size: clamp(18px, 6vh, 64px);
+  user-select: none;
+  cursor: pointer;
+
+  transition: transform .08s ease, background .15s ease;
+}
+
+#boardRoot .simple-board .simple-cell:hover{
+  background: rgba(255,255,255,0.08);
+  transform: scale(1.02);
+}
+
+/* =================== QA PANEL =================== */
+.qa-panel{
+  min-width: 0;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(0,0,0,0.20);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  padding: 16px;
+  overflow: auto;
+}
+
+.qa-box{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qa-hint{
+  font-weight: 800;
+  color: rgba(247,217,173,0.95);
+}
+
+.qa-question{
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.answers{ display: grid; gap: 10px; }
+
+.qa-message{ min-height: 1.2em; font-weight: 800; }
+
+/* =================== FINAL LOCK UI =================== */
+.lock-wrap{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.lock{
+  position: relative;
+  width: min(460px, 92vw);
+  filter: drop-shadow(0 18px 34px rgba(0,0,0,0.55));
+}
+
+.lock-shackle{
+  width: 58%;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 70px 70px 40px 40px;
+  border: 10px solid rgba(245,220,180,0.22);
+  border-bottom: none;
+  box-shadow:
+    inset 0 0 0 2px rgba(0,0,0,0.35),
+    0 10px 22px rgba(0,0,0,0.35);
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.08),
+    rgba(0,0,0,0)
+  );
+}
+
+.lock-body{
+  position: relative;
+  border-radius: 18px;
+  padding: 22px 22px 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(58,36,22,0.92),
+    rgba(32,18,10,0.92)
+  );
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 22px 40px rgba(255,255,255,0.03);
+}
+
+.lock-body::before{
+  content:"";
+  position: absolute;
+  inset: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+
+.lock-title{
+  text-align: center;
+  font-weight: 900;
+  font-size: 22px;
+  color: #f7d9ad;
+  margin: 6px 0 16px;
+  letter-spacing: 0.2px;
+}
+
+.lock-slots{
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.lock-slots input{
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 34px;
+  font-weight: 900;
+  color: #f7d9ad;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.18)
+  );
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 10px 16px rgba(0,0,0,0.35);
+  outline: none;
+}
+
+.lock-slots input:focus{
+  border-color: rgba(249,215,161,0.55);
+  box-shadow:
+    0 0 0 3px rgba(249,215,161,0.12),
+    inset 0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 10px 16px rgba(0,0,0,0.35);
+}
+
+.lock-btn{
+  width: 100%;
+  border: 1px solid rgba(249,215,161,0.28);
+  background: linear-gradient(
+    180deg,
+    rgba(249,215,161,0.14),
+    rgba(0,0,0,0.12)
+  );
+  color: #f9d7a1;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.lock-btn:hover{
+  border-color: rgba(249,215,161,0.42);
+  background: linear-gradient(
+    180deg,
+    rgba(249,215,161,0.18),
+    rgba(0,0,0,0.14)
+  );
+}
+
+.lock-msg{
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  text-align: center;
+  font-weight: 800;
+  color: rgba(247,217,173,0.95);
+}
+
+@media (max-width: 420px){
+  .lock-slots input{
+    width: 56px;
+    height: 56px;
+    font-size: 28px;
+  }
+}
+
+/* =================== FADE =================== */
+#fadeLayer{
+  position: fixed;
+  inset: 0;
+  background: #2b1a0f;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease-in-out;
+  z-index: 60;
+}
+#fadeLayer.fade-in{ opacity: 1; }
+
+/* =================== RESPONSIVE =================== */
+@media (max-width: 1000px){
+  .game-layout{
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+  .board-shell{
+    width: min(72vh, 92vw);
+  }
+  #boardRoot .big-board{
+    max-width: 92vw;
+    max-height: 92vw;
+  }
+  #boardRoot .mini{
+    min-height: 160px;
+  }
+}
+
+/* =================== FINAL: DOOR SCENE =================== */
+.door-scene{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+/* =================== WINNER PANEL (po atrakinimo) =================== */
+.winner-panel{
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    text-align: center;
+  
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0.30),
+      rgba(0,0,0,0.14)
+    );
+    border: 1px solid rgba(255,255,255,0.12);
+  
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.06),
+      inset 0 16px 30px rgba(255,255,255,0.04);
+  }
+  
+  .winner-title{
+    margin: 0 0 6px;
+    font-weight: 900;
+    font-size: 22px;
+    color: #f7d9ad;
+  }
+  
+  .winner-text{
+    margin: 0 0 14px;
+    font-weight: 800;
+    color: rgba(247,217,173,0.95);
+  }
+  
+  #winnerPanel .primary-btn{
+    width: 100%;
+    border-radius: 14px;
+  }
+  
+  /* =================== FINAL MSG COLORS =================== */
+  .lock-msg.ok{
+    color: rgba(160,255,180,0.95);
+  }
+  
+  .lock-msg.bad{
+    color: rgba(255,160,160,0.95);
+  }
+  
+  .rules-btn{
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 90px);
+    transform: translateX(-50%);
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  
+    background: rgba(0,0,0,0.35);
+    color: #f7d9ad;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  
+  .rules-btn:hover{
+    background: rgba(255,255,255,0.08);
+  }
+  
+  .rules-list{
+    text-align: left;
+    margin: 14px 0 20px;
+    padding-left: 18px;
+  }
+  
+  .rules-list li{
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .rules-list b { 
+    color: #fff1d6; 
+}
